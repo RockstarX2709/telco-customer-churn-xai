@@ -151,24 +151,25 @@ Ranked by **mean `|SHAP|` value** across the 1,409 holdout test customers:
 
 ## Setup, Execution & Testing
 
-### 1. Environment Setup
-```bash
+### 1. Clone & Environment Setup (Python 3.12)
+```zsh
+git clone https://github.com/RockstarX2709/telco-customer-churn-xai.git
+cd telco-customer-churn-xai
 python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+.venv/bin/pip install -r requirements.txt
 ```
 
-### 2. Run End-to-End Pipeline
-```bash
-python main.py
+### 2. Run Unit & Integration Tests
+```zsh
+.venv/bin/pytest -v
 ```
 
-### 3. Run Unit & Integration Tests
-```bash
-pytest -v
+### 3. Run End-to-End Pipeline
+```zsh
+.venv/bin/python main.py
 ```
 
 ### 4. Execute Narrative Notebook
-```bash
-jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda_and_modeling.ipynb
+```zsh
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda_and_modeling.ipynb
 ```
